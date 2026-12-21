@@ -11,6 +11,7 @@ In [the original model](v1/src/model.py), `backward()` updated the weights befor
 The quickest way to see the bug is to inspect one weight matrix twice in the original training loop. Given a model and a batch, try this on the first step:
 
 ```python
+model.forward(X_batch)
 before = model.W1.copy()
 grads = model.backward(X_batch, y_batch)
 after_backward = model.W1.copy()

@@ -107,8 +107,17 @@ def train(
             y_batch = Y_train[start:end]
 
             model.forward(X_batch)
+
+            before = model.W1.copy()
             grads = model.backward(X_batch, y_batch)
-            model.update_parameters_adam(*grads, t=epoch * n_batches + i + 1)
+            after_backward = model.W1.copy()
+            model.update_parameters_adam(*grads, t=1)
+
+            print("Changed during backward:",
+                not np.array_equal(before, after_backward))
+
+            print("Changed during Adam:",
+                not np.array_equal(after_backward, model.W1))
 
         # End-of-epoch evaluation
         y_pred_train = model.forward(X_train)
