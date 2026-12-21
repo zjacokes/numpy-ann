@@ -2,7 +2,7 @@
 
 In 2023 I submitted a neural network for a numerical optimization course at UVA. I reported that I’d trained it with Adam. Three years later I read through the code again and found that every weight update had come from plain stochastic gradient descent.
 
-The model reached about 7.5% test accuracy on Tiny ImageNet, a 200-class image classification task. The loss went down during training, so at the time I had little reason to suspect the optimizer.
+The model reached about 7.5% test accuracy (best epoch; final epoch = 6.4%) on Tiny ImageNet, a 200-class image classification task. The loss went down during training, so at the time I had little reason to suspect the optimizer.
 
 ## Where the weights changed
 
@@ -32,7 +32,7 @@ I kept the three hidden layers (512, 256 and 128 units) and moved the parameter 
 | 2026 rebuild | Adam | 150 | 14.76% |
 | 2026 rebuild | Nesterov accelerated gradient | 94 | 12.18% |
 
-The original submission used a 10,000-image subset. The rebuild started from 100,000 images and used a new train/validation/test split. I can compare the two optimizers within the rebuild. I can’t tell how much of the change since 2023 came from fixing Adam alone.
+The original submission used the full 100,000-image set. The rebuild started from the same 100,000 images but used a new train/validation/test split. I can compare the two optimizers within the rebuild, but I can’t tell how much of the change since 2023 came from fixing Adam alone.
 
 ## Run it
 
